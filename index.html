@@ -1,0 +1,345 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>핑크판다 포트폴리오</title>
+    <!-- 핑크판다 파비콘 -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🐼%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+
+   
+<header>
+    <nav>
+        <a href="#hero" class="logo">🐼 핑크판다 포트폴리오</a>
+
+<!-- 햄버거 메뉴 버튼 -->
+<button
+    type="button"
+    id="hamburger"
+    class="hamburger"
+    aria-label="메뉴 열기"
+    aria-expanded="false"
+    aria-controls="nav-menu"
+    hidden
+>
+    <span></span>
+    <span></span>
+    <span></span>
+</button>
+
+        <ul id="nav-menu" class="nav-menu">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+<!-- 다크 모드 전환 버튼 -->
+<button
+    type="button"
+    id="theme-toggle"
+    class="theme-toggle"
+    aria-label="다크 모드 전환"
+    aria-pressed="false"
+    title="다크 모드 전환"
+    hidden
+>
+    <span id="theme-icon" aria-hidden="true">🌙</span>
+</button>
+
+    </nav>
+</header>
+
+
+    <main>
+
+       <section id="hero" class="hero">
+    <p class="hero-welcome">🐼 Welcome to Pink Panda Portfolio</p>
+
+    <h1>안녕하세요! 배진순입니다.</h1>
+
+    <h2>배움과 도전을 통해 성장하는 사람</h2>
+
+    <p class="hero-description">
+        AI와 소프트웨어를 공부하며 새로운 가능성에 도전하고 있습니다.
+        작은 배움이 모여 큰 성장이 되는 과정을 기록합니다.
+    </p>
+
+    <div class="hero-buttons">
+        <a href="#projects" class="btn btn-primary">
+            나의 프로젝트
+        </a>
+
+        <a href="#contact" class="btn btn-secondary">
+            문의하기
+        </a>
+    </div>
+</section>
+
+       
+<section id="about" class="about">
+    <h2>About Me</h2>
+
+    <div class="about-content">
+
+        <div class="about-profile">
+            <span class="profile-emoji" role="img" aria-label="판다">🐼</span>
+        </div>
+
+        <div class="about-text">
+            <h3>안녕하세요! 배진순입니다.</h3>
+
+            <p>
+                새로운 것을 배우고 도전하는 것을 좋아합니다.
+                AI와 소프트웨어를 공부하며 꾸준히 성장하고 있습니다.
+            </p>
+
+            <h3>나의 관심 분야</h3>
+
+            <ul>
+                <li>인공지능(AI)</li>
+                <li>소프트웨어 개발</li>
+                <li>웹페이지 제작</li>
+                <li>디지털 기술 활용</li>
+            </ul>
+
+            <h3>내가 좋아하는 것</h3>
+
+            <ul>
+                <li>🐼 자이언트 판다</li>
+                <li>💗 핑크색</li>
+                <li>🍌 바나나</li>
+                <li>🏀 농구 경기 관람</li>
+            </ul>
+
+            <h3>나의 학습 목표</h3>
+
+            <p>
+                비전공자이지만 포기하지 않고 꾸준히 공부하여
+                배운 기술을 실생활에 활용할 수 있는 사람이 되고 싶습니다.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+
+        
+<section id="skills" class="skills">
+    <h2>Skills</h2>
+
+    <p>지금까지 배웠거나 현재 공부하고 있는 기술입니다.</p>
+
+    <div class="skills-container">
+
+        <article class="skill-card">
+            <h3>🌐 웹 개발</h3>
+            <ul>
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+            </ul>
+        </article>
+
+        <article class="skill-card">
+            <h3>🐍 프로그래밍</h3>
+            <ul>
+                <li>Python</li>
+                <li>JSON</li>
+            </ul>
+        </article>
+
+        <article class="skill-card">
+            <h3>💻 개발 환경</h3>
+            <ul>
+                <li>Visual Studio Code</li>
+                <li>WSL2</li>
+                <li>Ubuntu</li>
+                <li>Docker</li>
+            </ul>
+        </article>
+
+        <article class="skill-card">
+            <h3>📂 버전 관리 및 배포</h3>
+            <ul>
+                <li>Git</li>
+                <li>GitHub</li>
+                <li>GitHub Pages</li>
+            </ul>
+        </article>
+
+        <article class="skill-card">
+            <h3>🤖 인공지능 기초</h3>
+            <ul>
+                <li>AI 기초 개념</li>
+                <li>Mini NPU</li>
+                <li>MAC 연산</li>
+                <li>패턴 인식</li>
+            </ul>
+        </article>
+
+    </div>
+</section>
+
+       
+<section id="projects" class="projects">
+    <h2>Projects</h2>
+
+    <p>
+        지금까지 공부하고 직접 제작한 프로젝트입니다.
+        핑크판다의 배움과 도전 과정을 소개합니다.
+    </p>
+
+    <div id="projects-status" role="status" aria-live="polite">
+        프로젝트를 불러올 준비 중입니다.
+    </div>
+
+    <div id="projects-container" class="projects-grid">
+
+        <article class="project-card">
+            <h3>🐍 파이썬 퀴즈 게임</h3>
+            <p>Python을 활용하여 제작한 퀴즈 프로그램입니다.</p>
+            <p>사용 기술: Python, JSON, Git</p>
+        </article>
+
+        <article class="project-card">
+            <h3>💻 개발자 작업실</h3>
+            <p>개발에 필요한 작업 환경을 구성한 프로젝트입니다.</p>
+            <p>사용 기술: WSL2, Docker, Git</p>
+        </article>
+
+        <article class="project-card">
+            <h3>🤖 Mini NPU</h3>
+            <p>AI의 계산 원리를 이해하기 위해 만든 작은 계산기입니다.</p>
+            <p>사용 기술: Python, JSON, MAC 연산</p>
+        </article>
+
+    </div>
+
+    <button id="retry-button" type="button" hidden>
+        다시 시도
+    </button>
+</section>
+
+        
+<section id="contact" class="contact">
+    <h2>Contact</h2>
+
+    <p>
+        🐼 핑크판다에게 궁금한 점이나
+        전하고 싶은 이야기를 남겨주세요.
+    </p>
+
+    <form id="contact-form" novalidate>
+
+        <div class="form-group">
+            <label for="name">이름</label>
+            <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="이름을 입력하세요"
+                aria-describedby="name-error"
+                required
+            >
+            <p id="name-error" class="error-message"></p>
+        </div>
+
+        <div class="form-group">
+            <label for="email">이메일</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="이메일을 입력하세요"
+                aria-describedby="email-error"
+                required
+            >
+            <p id="email-error" class="error-message"></p>
+        </div>
+
+        <div class="form-group">
+            <label for="message">메시지</label>
+            <textarea
+                id="message"
+                name="message"
+                rows="5"
+                placeholder="전하고 싶은 이야기를 입력하세요"
+                aria-describedby="message-error"
+                required
+            ></textarea>
+            <p id="message-error" class="error-message"></p>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            메시지 보내기
+        </button>
+
+        <p id="form-success" role="status" hidden>
+            문의 양식이 정상적으로 작성되었습니다.
+        </p>
+
+    </form>
+</section>
+
+
+    </main>
+
+   
+<footer class="footer">
+
+    <div class="footer-content">
+
+        <h3>🐼 Pink Panda Portfolio</h3>
+
+        <p>배움과 도전을 통해 성장하는 배진순입니다.</p>
+
+        <div class="social-links">
+            <a href="https://github.com/jinsoon41088-coder"
+               target="_blank"
+               rel="noopener noreferrer">
+                GitHub
+            </a>
+
+            <a href="#contact">
+                문의하기
+            </a>
+
+            <a href="#hero">
+                맨 위로 이동 ↑
+            </a>
+        </div>
+
+        <p class="copyright">
+            &copy; 2026 배진순. All Rights Reserved.
+        </p>
+
+        <p class="footer-message">
+            Made with 💗 by Pink Panda
+        </p>
+
+    </div>
+
+</footer>
+
+<!-- 맨 위로 이동 버튼 -->
+<button
+    type="button"
+    id="scroll-top"
+    class="scroll-top"
+    aria-label="페이지 맨 위로 이동"
+    title="맨 위로 이동"
+    hidden
+>
+    <span aria-hidden="true">↑</span>
+</button>
+
+
+</body>
+</html>

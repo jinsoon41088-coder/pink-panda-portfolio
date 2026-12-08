@@ -1,0 +1,1360 @@
+
+/* 1. CSS 변수 설정 */
+:root {
+    --primary-color: #C94E89;
+    --secondary-color: #F5A9CB;
+    --background-color: #FFF0F6;
+    --surface-color: #FFFFFF;
+    --text-color: #422A38;
+    --muted-color: #79576A;
+    --border-color: #E8B5CE;
+
+    --font-family: "Malgun Gothic", sans-serif;
+    --font-size: 16px;
+
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 32px;
+
+    --border-radius: 12px;
+}
+
+/* 2. 기본 여백 초기화 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 3. 웹페이지 기본 스타일 */
+body {
+    font-family: var(--font-family);
+    font-size: var(--font-size);
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.7;
+}
+
+/* 4. 제목 기본 스타일 */
+h1, h2, h3 {
+    color: var(--primary-color);
+    margin-bottom: var(--spacing-md);
+}
+
+/* 5. 문단 기본 스타일 */
+p {
+    margin-bottom: var(--spacing-md);
+}
+
+/* 6. 링크 기본 스타일 */
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+/* 7. 목록 기본 스타일 */
+ul {
+    padding-left: var(--spacing-lg);
+}
+
+/* 8. 섹션 기본 여백 */
+section {
+    padding: var(--spacing-lg);
+}
+
+
+/* 9. Header 디자인 */
+header {
+    background-color: var(--surface-color);
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* 10. 네비게이션 배치 */
+nav {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--spacing-md);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+/* 11. 로고 디자인 */
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+/* 12. 네비게이션 메뉴 */
+.nav-menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: var(--spacing-md);
+
+    list-style: none;
+    padding: 0;
+}
+
+/* 13. 메뉴 링크 디자인 */
+.nav-menu a {
+    font-weight: bold;
+    padding: 8px 12px;
+    border-radius: var(--border-radius);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* 14. 마우스를 올렸을 때 */
+.nav-menu a:hover {
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+}
+
+/* 15. 태블릿 및 PC 화면 */
+@media (min-width: 768px) {
+    nav {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+}
+
+
+/* 16. Hero 영역 디자인 */
+.hero {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    padding: 60px 20px;
+
+    background: linear-gradient(
+        135deg,
+        var(--background-color),
+        var(--secondary-color)
+    );
+}
+
+/* 17. 환영 문구 */
+.hero-welcome {
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+/* 18. Hero 메인 제목 */
+.hero h1 {
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 16px;
+}
+
+/* 19. Hero 부제목 */
+.hero h2 {
+    font-size: 22px;
+    color: var(--text-color);
+}
+
+/* 20. Hero 소개 문구 */
+.hero-description {
+    max-width: 650px;
+    font-size: 17px;
+    color: var(--muted-color);
+    line-height: 1.8;
+}
+
+/* 21. 버튼 배치 */
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+/* 22. 공통 버튼 디자인 */
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border: 2px solid transparent;
+    border-radius: var(--border-radius);
+    font-size: 16px;
+    font-weight: bold;
+    font-family: inherit;
+    cursor: pointer;
+
+    transition: transform 0.3s,
+                box-shadow 0.3s,
+                background-color 0.3s;
+}
+
+/* 23. 기본 버튼 */
+.btn-primary {
+    background-color: var(--primary-color);
+    color: #FFFFFF;
+}
+
+/* 24. 보조 버튼 */
+.btn-secondary {
+    background-color: var(--surface-color);
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+/* 25. 버튼 마우스 효과 */
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* 26. 태블릿 화면 */
+@media (min-width: 768px) {
+    .hero h1 {
+        font-size: 44px;
+    }
+
+    .hero h2 {
+        font-size: 26px;
+    }
+}
+
+/* 27. PC 화면 */
+@media (min-width: 1024px) {
+    .hero h1 {
+        font-size: 56px;
+    }
+
+    .hero h2 {
+        font-size: 30px;
+    }
+
+    .hero-description {
+        font-size: 18px;
+    }
+}
+
+
+/* 28. About 영역 디자인 */
+.about {
+    background-color: var(--surface-color);
+    padding: 60px 20px;
+}
+
+/* 29. About 영역 제목 */
+.about > h2 {
+    font-size: 32px;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* 30. 자기소개 콘텐츠 배치 */
+.about-content {
+    max-width: 1100px;
+    margin: 0 auto;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+}
+
+/* 31. 프로필 디자인 */
+.about-profile {
+    width: 200px;
+    height: 200px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+
+    background-color: var(--background-color);
+    border: 4px solid var(--secondary-color);
+    border-radius: 50%;
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+/* 32. 판다 프로필 크기 */
+.profile-emoji {
+    font-size: 100px;
+}
+
+/* 33. 프로필 마우스 효과 */
+.about-profile:hover {
+    transform: scale(1.05);
+}
+
+/* 34. 자기소개 글 영역 */
+.about-text {
+    width: 100%;
+    min-width: 0;
+    padding: 24px;
+
+    background-color: var(--background-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+}
+
+/* 35. 자기소개 소제목 */
+.about-text h3 {
+    font-size: 20px;
+    margin-top: 20px;
+    margin-bottom: 12px;
+}
+
+.about-text h3:first-child {
+    margin-top: 0;
+}
+
+/* 36. 자기소개 문단 */
+.about-text p {
+    color: var(--text-color);
+    line-height: 1.8;
+}
+
+/* 37. 관심 분야 및 좋아하는 것 */
+.about-text ul {
+    margin-bottom: 24px;
+    padding-left: 24px;
+}
+
+.about-text li {
+    margin-bottom: 8px;
+    color: var(--text-color);
+}
+
+/* 38. 태블릿 화면 */
+@media (min-width: 768px) {
+    .about-content {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+
+    .about-profile {
+        width: 240px;
+        height: 240px;
+    }
+
+    .profile-emoji {
+        font-size: 120px;
+    }
+
+    .about-text {
+        flex: 1;
+    }
+}
+
+/* 39. PC 화면 */
+@media (min-width: 1024px) {
+    .about {
+        padding: 80px 40px;
+    }
+
+    .about-content {
+        gap: 60px;
+    }
+
+    .about-profile {
+        width: 280px;
+        height: 280px;
+    }
+
+    .profile-emoji {
+        font-size: 140px;
+    }
+
+    .about > h2 {
+        font-size: 40px;
+    }
+
+    .about-text {
+        padding: 32px;
+    }
+}
+
+
+/* 40. Skills 영역 디자인 */
+.skills {
+    background-color: var(--background-color);
+    padding: 60px 20px;
+}
+
+/* 41. Skills 영역 제목 */
+.skills > h2 {
+    font-size: 32px;
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+/* 42. Skills 소개 문구 */
+.skills > p {
+    text-align: center;
+    color: var(--muted-color);
+    margin-bottom: 40px;
+}
+
+/* 43. 기술 카드 Grid 배치 */
+.skills-container {
+    max-width: 1100px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+}
+
+/* 44. 기술 카드 디자인 */
+.skill-card {
+    background-color: var(--surface-color);
+    padding: 24px;
+
+    border: 1px solid var(--border-color);
+    border-top: 5px solid var(--primary-color);
+    border-radius: var(--border-radius);
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+    transition: transform 0.3s,
+                box-shadow 0.3s;
+}
+
+/* 45. 기술 카드 마우스 효과 */
+.skill-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
+}
+
+/* 46. 기술 카드 제목 */
+.skill-card h3 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* 47. 기술 목록 */
+.skill-card ul {
+    list-style: none;
+    padding: 0;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* 48. 개별 기술 태그 */
+.skill-card li {
+    background-color: var(--background-color);
+    color: var(--text-color);
+
+    padding: 8px 14px;
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* 49. 태블릿 화면 */
+@media (min-width: 768px) {
+    .skills-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* 50. PC 화면 */
+@media (min-width: 1024px) {
+    .skills {
+        padding: 80px 40px;
+    }
+
+    .skills > h2 {
+        font-size: 40px;
+    }
+
+    .skills-container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+
+/* 51. Projects 영역 디자인 */
+.projects {
+    background-color: var(--surface-color);
+    padding: 60px 20px;
+}
+
+/* 52. Projects 영역 제목 */
+.projects > h2 {
+    font-size: 32px;
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+/* 53. Projects 소개 문구 */
+.projects > p {
+    max-width: 700px;
+    margin: 0 auto 32px;
+    text-align: center;
+    color: var(--muted-color);
+}
+
+/* 54. 프로젝트 카드 자동 배치 */
+.projects-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 24px;
+}
+
+/* 55. 프로젝트 카드 디자인 */
+.project-card {
+    background-color: var(--background-color);
+    padding: 24px;
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+    display: flex;
+    flex-direction: column;
+    overflow-wrap: anywhere;
+
+    transition: transform 0.3s,
+                box-shadow 0.3s,
+                border-color 0.3s;
+}
+
+/* 56. 프로젝트 카드 마우스 효과 */
+.project-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--primary-color);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
+}
+
+/* 57. 프로젝트 제목 */
+.project-card h3 {
+    font-size: 22px;
+    margin-bottom: 16px;
+}
+
+/* 58. 프로젝트 설명 */
+.project-card p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--muted-color);
+}
+
+/* 59. 프로젝트 링크 */
+.project-card a {
+    display: inline-block;
+    margin-top: auto;
+    padding-top: 12px;
+    font-weight: bold;
+}
+
+.project-card a:hover {
+    text-decoration: underline;
+}
+
+/* 60. 프로젝트 상태 메시지 */
+#projects-status {
+    text-align: center;
+    color: var(--muted-color);
+    margin-bottom: 24px;
+    font-weight: bold;
+}
+
+/* 61. 다시 시도 버튼 */
+#retry-button {
+    margin: 24px auto 0;
+    padding: 12px 24px;
+
+    background-color: var(--primary-color);
+    color: #FFFFFF;
+
+    border: none;
+    border-radius: var(--border-radius);
+
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#retry-button:not([hidden]) {
+    display: block;
+}
+
+#retry-button[hidden] {
+    display: none;
+}
+
+#retry-button:hover {
+    opacity: 0.85;
+}
+
+/* 62. PC 화면 */
+@media (min-width: 1024px) {
+    .projects {
+        padding: 80px 40px;
+    }
+
+    .projects > h2 {
+        font-size: 40px;
+    }
+
+    .project-card {
+        padding: 32px;
+    }
+}
+
+
+/* 63. Contact 영역 디자인 */
+.contact {
+    background-color: var(--background-color);
+    padding: 60px 20px;
+}
+
+/* 64. Contact 영역 제목 */
+.contact > h2 {
+    font-size: 32px;
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+/* 65. Contact 소개 문구 */
+.contact > p {
+    max-width: 700px;
+    margin: 0 auto 32px;
+    text-align: center;
+    color: var(--muted-color);
+}
+
+/* 66. 문의 양식 디자인 */
+#contact-form {
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 24px;
+
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* 67. 입력 항목 사이 간격 */
+.form-group {
+    margin-bottom: 24px;
+}
+
+/* 68. 입력 항목 이름 */
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--text-color);
+}
+
+/* 69. 입력 상자 디자인 */
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 14px 16px;
+
+    background-color: var(--background-color);
+    color: var(--text-color);
+
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius);
+
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1.6;
+
+    transition: border-color 0.3s,
+                box-shadow 0.3s;
+}
+
+/* 70. 입력 상자 선택 효과 */
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(201, 78, 137, 0.2);
+}
+
+/* 71. 입력 안내 문구 */
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: var(--muted-color);
+    opacity: 0.8;
+}
+
+/* 72. 메시지 입력 상자 */
+.form-group textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+/* 73. 오류 메시지 디자인 */
+.error-message {
+    color: #C62828;
+    font-size: 14px;
+    margin: 6px 0 0;
+}
+
+.error-message:empty {
+    display: none;
+}
+
+/* 74. 잘못 입력한 항목 */
+.form-group input.invalid,
+.form-group textarea.invalid {
+    border-color: #C62828;
+}
+
+/* 75. 메시지 보내기 버튼 */
+#contact-form button[type="submit"] {
+    width: 100%;
+    padding: 14px;
+    font-size: 17px;
+}
+
+/* 76. 성공 메시지 디자인 */
+#form-success {
+    margin: 20px 0 0;
+    padding: 14px;
+
+    background-color: #E8F5E9;
+    color: #256029;
+
+    border: 1px solid #A5D6A7;
+    border-radius: var(--border-radius);
+
+    text-align: center;
+    font-weight: bold;
+}
+
+#form-success[hidden] {
+    display: none;
+}
+
+/* 77. 태블릿 화면 */
+@media (min-width: 768px) {
+    #contact-form {
+        padding: 32px;
+    }
+}
+
+/* 78. PC 화면 */
+@media (min-width: 1024px) {
+    .contact {
+        padding: 80px 40px;
+    }
+
+    .contact > h2 {
+        font-size: 40px;
+    }
+
+    #contact-form {
+        padding: 40px;
+    }
+}
+
+
+/* 79. Footer 영역 디자인 */
+.footer {
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+    padding: 40px 20px;
+    text-align: center;
+
+    border-top: 1px solid var(--border-color);
+}
+
+/* 80. Footer 콘텐츠 배치 */
+.footer-content {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* 81. Footer 제목 */
+.footer-content h3 {
+    font-size: 24px;
+    color: var(--text-color);
+    margin-bottom: 12px;
+}
+
+/* 82. Footer 소개 문구 */
+.footer-content > p {
+    line-height: 1.8;
+}
+
+/* 83. 소셜 링크 배치 */
+.social-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+
+    margin: 24px 0;
+}
+
+/* 84. 소셜 링크 디자인 */
+.social-links a {
+    display: inline-block;
+    padding: 10px 20px;
+
+    background-color: var(--surface-color);
+    color: var(--primary-color);
+
+    border: 1px solid var(--border-color);
+    border-radius: 30px;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    transition: background-color 0.3s,
+                color 0.3s,
+                transform 0.3s,
+                box-shadow 0.3s;
+}
+
+/* 85. 소셜 링크 마우스 효과 */
+.social-links a:hover {
+    background-color: var(--primary-color);
+    color: #FFFFFF;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* 86. 저작권 문구 */
+.copyright {
+    border-top: 1px solid var(--border-color);
+    padding-top: 24px;
+    margin-top: 24px;
+    margin-bottom: 8px;
+
+    font-size: 14px;
+    color: var(--text-color);
+}
+
+/* 87. Footer 마지막 메시지 */
+.footer-message {
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--text-color);
+    margin-bottom: 0;
+}
+
+/* 88. 태블릿 화면 */
+@media (min-width: 768px) {
+    .footer {
+        padding: 50px 32px;
+    }
+
+    .social-links {
+        gap: 20px;
+    }
+}
+
+/* 89. PC 화면 */
+@media (min-width: 1024px) {
+    .footer {
+        padding: 60px 40px;
+    }
+
+    .footer-content h3 {
+        font-size: 28px;
+    }
+}
+
+
+/* 90. 햄버거 메뉴 버튼 디자인 */
+.hamburger {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+
+    width: 44px;
+    height: 44px;
+
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+/* 91. 햄버거 메뉴 가로줄 */
+.hamburger span {
+    display: block;
+    width: 24px;
+    height: 3px;
+
+    background-color: var(--primary-color);
+    border-radius: 3px;
+
+    transition: transform 0.3s,
+                opacity 0.3s;
+}
+
+/* 92. 햄버거 메뉴 마우스 효과 */
+.hamburger:hover {
+    background-color: var(--background-color);
+}
+
+/* 93. 숨김 속성 유지 */
+.hamburger[hidden] {
+    display: none;
+}
+
+/* 94. 메뉴 열림 상태 - 첫 번째 줄 */
+.hamburger.active span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+/* 95. 메뉴 열림 상태 - 두 번째 줄 */
+.hamburger.active span:nth-child(2) {
+    opacity: 0;
+}
+
+/* 96. 메뉴 열림 상태 - 세 번째 줄 */
+.hamburger.active span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+/* 97. 스마트폰 화면 메뉴 */
+@media (max-width: 767px) {
+    nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+    }
+
+    .logo {
+        flex: 1;
+        min-width: 0;
+        font-size: 18px;
+    }
+
+    .nav-menu {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    .nav-menu a {
+        display: block;
+        text-align: center;
+        padding: 12px;
+    }
+
+    /* JavaScript 활성화 후 메뉴 숨기기 */
+    nav.menu-ready .nav-menu {
+        display: none;
+    }
+
+    /* 메뉴가 열렸을 때 */
+    nav.menu-ready .nav-menu.active {
+        display: flex;
+    }
+}
+
+/* 98. 태블릿 및 PC 화면 */
+@media (min-width: 768px) {
+    .hamburger {
+        display: none;
+    }
+
+    .nav-menu {
+        display: flex;
+        flex-direction: row;
+    }
+}
+
+
+/* 99. 맨 위로 이동 버튼 디자인 */
+.scroll-top {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: var(--primary-color);
+    color: #FFFFFF;
+
+    border: none;
+    border-radius: 50%;
+
+    font-family: inherit;
+    font-size: 26px;
+    font-weight: bold;
+
+    cursor: pointer;
+    z-index: 1000;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+
+    transition: background-color 0.3s,
+                color 0.3s,
+                transform 0.3s,
+                box-shadow 0.3s;
+}
+
+/* 100. 버튼 숨김 상태 */
+.scroll-top[hidden] {
+    display: none;
+}
+
+/* 101. 버튼 마우스 효과 */
+.scroll-top:hover {
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+
+    transform: translateY(-5px);
+
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* 102. 버튼 클릭 효과 */
+.scroll-top:active {
+    transform: scale(0.95);
+}
+
+/* 103. 키보드 선택 효과 */
+.scroll-top:focus-visible {
+    outline: 3px solid var(--text-color);
+    outline-offset: 4px;
+}
+
+/* 104. 태블릿 화면 */
+@media (min-width: 768px) {
+    .scroll-top {
+        width: 54px;
+        height: 54px;
+
+        right: 25px;
+        bottom: 25px;
+    }
+}
+
+/* 105. PC 화면 */
+@media (min-width: 1024px) {
+    .scroll-top {
+        width: 60px;
+        height: 60px;
+
+        right: 30px;
+        bottom: 30px;
+
+        font-size: 30px;
+    }
+}
+
+/* 106. 동작 줄이기 설정 */
+@media (prefers-reduced-motion: reduce) {
+    .scroll-top {
+        transition: none;
+    }
+
+    .scroll-top:hover,
+    .scroll-top:active {
+        transform: none;
+    }
+}
+
+
+/* ========================================
+   스크롤에 따른 Header 디자인
+======================================== */
+
+/* 107. Header 상단 고정 */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+
+    background-color: var(--surface-color);
+
+    transition: background-color 0.3s,
+                box-shadow 0.3s,
+                border-color 0.3s;
+}
+
+/* 108. 스크롤 후 Header 디자인 */
+header.scrolled {
+    background-color: var(--background-color);
+    border-bottom-color: var(--primary-color);
+
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* 109. 스크롤 후 로고 디자인 */
+header.scrolled .logo {
+    color: var(--primary-color);
+}
+
+/* 110. 내부 이동 시 상단 여백 */
+section[id] {
+    scroll-margin-top: 90px;
+}
+
+/* 111. 태블릿 및 PC 화면 */
+@media (min-width: 768px) {
+    section[id] {
+        scroll-margin-top: 100px;
+    }
+}
+
+/* 112. 동작 줄이기 설정 */
+@media (prefers-reduced-motion: reduce) {
+    header {
+        transition: none;
+    }
+}
+
+
+/* ========================================
+   다크 모드 디자인
+======================================== */
+
+/* 113. 라이트 모드 추가 색상 변수 */
+:root {
+    --button-text-color: #FFFFFF;
+    --error-color: #C62828;
+    --success-background: #E8F5E9;
+    --success-text: #256029;
+    --success-border: #A5D6A7;
+
+    color-scheme: light;
+}
+
+/* 114. 다크 모드 색상 변수 */
+:root[data-theme="dark"] {
+    --primary-color: #F5A9CB;
+    --secondary-color: #483044;
+    --background-color: #211820;
+    --surface-color: #30232E;
+    --text-color: #F7E5EF;
+    --muted-color: #D4B8CA;
+    --border-color: #79536B;
+
+    --button-text-color: #211820;
+    --error-color: #FF9EAA;
+    --success-background: #203D2C;
+    --success-text: #B7E4C7;
+    --success-border: #508764;
+
+    color-scheme: dark;
+}
+
+/* 115. 테마 전환 버튼 디자인 */
+.theme-toggle {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+
+    background-color: var(--surface-color);
+    color: var(--text-color);
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+
+    font-size: 22px;
+    font-family: inherit;
+    cursor: pointer;
+
+    transition: background-color 0.3s,
+                transform 0.3s,
+                box-shadow 0.3s;
+}
+
+/* 116. 테마 버튼 숨김 처리 */
+.theme-toggle[hidden] {
+    display: none;
+}
+
+/* 117. 테마 버튼 마우스 효과 */
+.theme-toggle:hover {
+    background-color: var(--secondary-color);
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* 118. 테마 버튼 클릭 효과 */
+.theme-toggle:active {
+    transform: scale(0.95);
+}
+
+/* 119. 키보드 접근성 */
+.theme-toggle:focus-visible {
+    outline: 3px solid var(--primary-color);
+    outline-offset: 4px;
+}
+
+/* 120. 기본 버튼 글자색 */
+.btn-primary,
+#retry-button,
+.scroll-top {
+    color: var(--button-text-color);
+}
+
+/* 121. 오류 메시지 색상 */
+.error-message {
+    color: var(--error-color);
+}
+
+.form-group input.invalid,
+.form-group textarea.invalid {
+    border-color: var(--error-color);
+}
+
+/* 122. 성공 메시지 색상 */
+#form-success {
+    background-color: var(--success-background);
+    color: var(--success-text);
+    border-color: var(--success-border);
+}
+
+/* 123. 테마 전환 효과 */
+body {
+    transition: background-color 0.3s,
+                color 0.3s;
+}
+
+/* 124. 스마트폰 메뉴 배치 */
+@media (max-width: 767px) {
+
+    .logo {
+        order: 1;
+    }
+
+    .theme-toggle {
+        order: 2;
+    }
+
+    .hamburger {
+        order: 3;
+    }
+
+    .nav-menu {
+        order: 4;
+    }
+
+}
+
+/* 125. 태블릿 및 PC 화면 */
+@media (min-width: 768px) {
+
+    .theme-toggle {
+        width: 48px;
+        height: 48px;
+        font-size: 24px;
+    }
+
+}
+
+/* 126. 동작 줄이기 설정 */
+@media (prefers-reduced-motion: reduce) {
+
+    body,
+    .theme-toggle {
+        transition: none;
+    }
+
+    .theme-toggle:hover,
+    .theme-toggle:active {
+        transform: none;
+    }
+
+}
+
+
+/* ========================================
+   스크롤 등장 애니메이션
+======================================== */
+
+/* 127. 콘텐츠 등장 전 상태 */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+
+    transition: opacity 0.6s ease,
+                transform 0.6s ease;
+}
+
+/* 128. 콘텐츠 등장 후 상태 */
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 129. 등장한 기술 카드 마우스 효과 */
+.skill-card.reveal.visible:hover {
+    transform: translateY(-6px);
+}
+
+/* 130. 등장한 프로젝트 카드 마우스 효과 */
+.project-card.reveal.visible:hover {
+    transform: translateY(-6px);
+}
+
+/* 131. 스마트폰 등장 효과 */
+@media (max-width: 767px) {
+
+    .reveal {
+        transform: translateY(20px);
+    }
+
+    .reveal.visible {
+        transform: translateY(0);
+    }
+
+}
+
+/* 132. 동작 줄이기 접근성 설정 */
+@media (prefers-reduced-motion: reduce) {
+
+    .reveal,
+    .reveal.visible,
+    .skill-card.reveal.visible:hover,
+    .project-card.reveal.visible:hover {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+}
+
