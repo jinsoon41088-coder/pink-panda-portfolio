@@ -1531,7 +1531,44 @@ const observeGithubProjectCards = () => {
 // 132. GitHub 프로젝트 불러오기 실행
 safeLoadGithubProjects();
 
+// ========================================
+// 타이핑 애니메이션
+// ========================================
 
+// 타이핑 애니메이션 요소 연결
+const typingText =
+    document.querySelector("#typing-text");
 
+// 기존 자기소개 문구 저장
+const originalTypingText =
+    typingText ? typingText.textContent.trim() : "";
 
+// 현재 타이핑 글자 위치
+let typingIndex = 0;
 
+// 타이핑 애니메이션 실행 함수
+const runTypingAnimation = () => {
+    if (!typingText) {
+        return;
+    }
+
+    if (typingIndex < originalTypingText.length) {
+        typingIndex++;
+
+        typingText.textContent =
+            originalTypingText.slice(0, typingIndex);
+
+        setTimeout(runTypingAnimation, 120);
+    }
+};
+
+// 타이핑 애니메이션 자동 시작
+if (
+    typingText &&
+    originalTypingText.length > 0 &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+) {
+    typingText.textContent = "";
+    typingIndex = 0;
+    runTypingAnimation();
+}
