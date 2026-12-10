@@ -994,11 +994,33 @@ const projectsContainer =
 
 const projectsStatus =
     document.querySelector("#projects-status");
+// HTML 특수문자 보호 함수
+const escapeHtml = (value) => {
+    return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
+};
+// GitHub 링크 주소 보호 함수
+const getSafeGithubUrl = (value) => {
+    try {
+        const parsedUrl = new URL(value);
 
-// 91. 프로젝트 카드 생성 함수
+        if (
+            parsedUrl.protocol === "https:" &&
+            parsedUrl.hostname === "github.com"
+        ) {
+            return parsedUrl.href;
+        }
+    } catch (error) {
+        console.warn("올바르지 않은 GitHub 주소입니다.");
+    }
+
+    return "https://github.com/";
+};
 const createProjectCard = (project) => {
-
-    // 프로젝트 데이터 구조 분해 할당
     const {
         name,
         description,
@@ -1008,72 +1030,36 @@ const createProjectCard = (project) => {
         updatedAt
     } = project;
 
-    // 92. 프로젝트 카드 만들기
     const card = document.createElement("article");
 
     card.classList.add("project-card");
 
-    // 93. 프로젝트 제목 만들기
-    const title = document.createElement("h3");
+    const safeUrl = getSafeGithubUrl(url);
 
-    title.textContent = "🐼 " + name;
-
-    // 94. 프로젝트 설명 만들기
-    const descriptionElement =
-        document.createElement("p");
-
-    descriptionElement.textContent = description;
-
-    // 95. 사용 언어 만들기
-    const languageElement =
-        document.createElement("p");
-
-    languageElement.textContent =
-        "💻 사용 언어: " + language;
-
-    // 96. 별 개수 만들기
-    const starsElement =
-        document.createElement("p");
-
-    starsElement.textContent =
-        "⭐ Stars: " + stars;
-
-    // 97. 업데이트 날짜 만들기
-    const dateElement =
-        document.createElement("p");
-
-    dateElement.textContent =
-        "📅 업데이트: " +
+    const formattedDate =
         new Date(updatedAt).toLocaleDateString("ko-KR");
 
-    // 98. GitHub 저장소 이동 링크 만들기
-    const githubLink = document.createElement("a");
+    // 템플릿 리터럴을 활용한 HTML 카드 생성
+    card.innerHTML = `
+        <h3>🐼 ${escapeHtml(name)}</h3>
 
-    githubLink.href = url;
+        <p>${escapeHtml(description)}</p>
 
-    githubLink.target = "_blank";
+        <p>💻 사용 언어: ${escapeHtml(language)}</p>
 
-    githubLink.rel = "noopener noreferrer";
+        <p>⭐ Stars: ${escapeHtml(stars)}</p>
 
-    githubLink.textContent = "GitHub 저장소 보기";
+        <p>📅 업데이트: ${escapeHtml(formattedDate)}</p>
 
-    githubLink.classList.add("btn", "btn-primary");
-
-    // 99. 카드에 모든 요소 추가하기
-    card.appendChild(title);
-
-    card.appendChild(descriptionElement);
-
-    card.appendChild(languageElement);
-
-    card.appendChild(starsElement);
-
-    card.appendChild(dateElement);
-
-    card.appendChild(githubLink);
+        <a href="${escapeHtml(safeUrl)}"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="btn btn-primary">
+            GitHub 저장소 보기
+        </a>
+    `;
 
     return card;
-
 };
 
 // 100. 프로젝트 화면 출력 함수
