@@ -994,6 +994,104 @@ const projectsContainer =
 
 const projectsStatus =
     document.querySelector("#projects-status");
+
+  // 프로젝트 필터링 요소 연결
+const projectFilters =
+    document.querySelector("#project-filters");
+
+const filterButtons =
+    document.querySelectorAll(".filter-btn");
+
+// 현재 선택된 프로젝트 필터
+let currentProjectFilter = "all";  
+
+// 선택한 언어에 맞는 프로젝트 필터링
+const getFilteredProjects = (projects) => {
+    if (currentProjectFilter === "all") {
+        return projects;
+    }
+
+    return projects.filter((project) => {
+        return project.language === currentProjectFilter;
+    });
+};
+
+// 프로젝트 필터링 버튼 선택 상태 변경
+const updateFilterButtons = () => {
+    filterButtons.forEach((button) => {
+        const isActive =
+            button.dataset.filter === currentProjectFilter;
+
+        button.classList.toggle("active", isActive);
+
+        button.setAttribute(
+            "aria-pressed",
+            String(isActive)
+        );
+    });
+};
+
+// 필터링된 프로젝트 화면 출력
+const renderFilteredProjects = () => {
+    if (!projectsContainer || !projectsStatus) {
+        return;
+    }
+
+    const filteredProjects =
+        getFilteredProjects(processedProjects);
+
+    if (processedProjects.length === 0) {
+        showEmptyProjects();
+        return;
+    }
+
+    if (filteredProjects.length === 0) {
+        projectsContainer.innerHTML = "";
+
+        projectsStatus.textContent =
+            `🐼 ${currentProjectFilter} 프로젝트가 없습니다.`;
+
+        return;
+    }
+
+    renderGithubProjects(filteredProjects);
+    observeGithubProjectCards();
+
+    projectsStatus.textContent =
+        `🐼 전체 ${processedProjects.length}개 중 ${filteredProjects.length}개의 프로젝트를 표시합니다.`;
+};
+
+// 프로젝트 필터링 버튼 클릭 이벤트
+filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+
+        // 로딩 및 오류 상태에서 필터링 방지
+        if (
+            isProjectsLoading ||
+            (retryButton && !retryButton.hidden)
+        ) {
+            return;
+        }
+
+        // 선택한 언어 저장
+        currentProjectFilter = button.dataset.filter;
+
+        // 버튼 선택 상태 변경
+        updateFilterButtons();
+
+        // 필터링된 프로젝트 화면 출력
+        renderFilteredProjects();
+
+        console.log(
+            "🐼 선택한 프로젝트 필터:",
+            currentProjectFilter
+        );
+    });
+});
+
+
+
+
 // HTML 특수문자 보호 함수
 const escapeHtml = (value) => {
     return String(value ?? "")
@@ -1105,10 +1203,9 @@ const displayGithubProjects = async () => {
 
     await initializeGithubProjects();
 
-    renderProjectsByState(processedProjects);
-
+   updateFilterButtons();
+   renderFilteredProjects();
 };
-
 // 102. GitHub 프로젝트 화면 출력 실행
 
 /* ========================================

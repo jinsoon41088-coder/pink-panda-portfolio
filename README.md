@@ -33,7 +33,31 @@ HTML, CSS, JavaScript를 활용하여 직접 제작한
 | Live Server | 로컬 웹사이트 실행 및 테스트 |
 
 ## ✨ 주요 기능
+### 🐼 프로젝트 언어 필터링
 
+- 전체, HTML, CSS, Python, JavaScript 필터링 버튼 제공
+- 선택한 프로그래밍 언어에 맞는 프로젝트 카드 표시
+- JavaScript의 filter() 메서드를 활용한 데이터 필터링
+- 전체 프로젝트 개수와 필터링된 프로젝트 개수 안내
+- 해당 언어의 프로젝트가 없을 경우 안내 메시지 표시
+- 전체 버튼 클릭 시 모든 프로젝트 카드 복원
+- 선택된 버튼의 active 클래스 자동 변경
+- aria-pressed 속성을 활용한 접근성 개선
+- Tab, Shift + Tab, Enter, Space 키를 활용한 키보드 조작
+- 모바일 반응형 디자인 및 다크 모드 지원
+- GitHub API 추가 호출 없이 기존 데이터로 필터링
+
+#### 프로젝트 필터링 테스트 결과
+
+| 필터링 항목 | 프로젝트 개수 | 테스트 결과 |
+|---|---:|---|
+| 전체 | 5개 | 정상 |
+| HTML | 2개 | 정상 |
+| CSS | 0개 | 빈 결과 안내 정상 |
+| Python | 2개 | 정상 |
+| JavaScript | 1개 | 정상 |
+
+※ 프로젝트 개수는 테스트 당시의 GitHub 저장소를 기준으로 하며, 저장소 추가 및 변경에 따라 달라질 수 있습니다.
 ### 1. 반응형 웹 디자인
 
 - 모바일, 태블릿, PC 화면 지원
@@ -108,14 +132,22 @@ HTML, CSS, JavaScript를 활용하여 직접 제작한
 
 ## 📂 프로젝트 폴더 구조
 
-    pink-panda-portfolio/
-    ├── css/
-    │   └── style.css
-    ├── images/
-    ├── js/
-    │   └── script.js
-    ├── index.html
-    └── README.md
+ 
+```text
+pink-panda-portfolio/
+├── css/
+│   └── style.css
+├── images/
+│   ├── profile.svg
+│   ├── desktop.png
+│   ├── mobile.png
+│   └── dark-mode.png
+├── js/
+│   └── script.js
+├── index.html
+└── README.md
+```
+
 
 ## 📸 웹사이트 실행 화면
 

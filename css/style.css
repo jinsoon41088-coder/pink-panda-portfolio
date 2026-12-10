@@ -1401,3 +1401,92 @@ body {
         transform: none;
     }
 }
+
+/* ========================================
+   프로젝트 언어 필터링 버튼
+======================================== */
+
+.project-filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin: 24px 0;
+}
+
+.filter-btn {
+    padding: 10px 20px;
+    border: 2px solid #db2777;
+    border-radius: 30px;
+    background-color: #ffffff;
+    color: #be185d;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease,
+                color 0.3s ease,
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.filter-btn:hover {
+    background-color: #fce7f3;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(219, 39, 119, 0.2);
+}
+
+.filter-btn.active {
+    background-color: #db2777;
+    color: #ffffff;
+    border-color: #db2777;
+}
+
+.filter-btn:focus-visible {
+    outline: 3px solid #db2777;
+    outline-offset: 4px;
+}
+
+/* 프로젝트 필터링 다크 모드 */
+
+:root[data-theme="dark"] .filter-btn {
+    background-color: #312033;
+    color: #f9a8d4;
+    border-color: #f472b6;
+}
+
+:root[data-theme="dark"] .filter-btn:hover {
+    background-color: #4a2544;
+}
+
+:root[data-theme="dark"] .filter-btn.active {
+    background-color: #be185d;
+    color: #ffffff;
+    border-color: #f472b6;
+}
+
+/* 프로젝트 필터링 모바일 화면 */
+
+@media (max-width: 767px) {
+    .project-filters {
+        gap: 8px;
+        margin: 20px 0;
+    }
+
+    .filter-btn {
+        padding: 8px 14px;
+        font-size: 14px;
+    }
+}
+
+/* 움직임 최소화 접근성 설정 */
+
+@media (prefers-reduced-motion: reduce) {
+    .filter-btn {
+        transition: none;
+    }
+
+    .filter-btn:hover {
+        transform: none;
+    }
+}
